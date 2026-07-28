@@ -1,0 +1,57 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Ethioleap.Api.Data;
+using Ethioleap.Api.Models;
+
+namespace Ethioleap.Api.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class ServicesController : ControllerBase
+{
+    private readonly AppDbContext _db;
+    public ServicesController(AppDbContext db) => _db = db;
+
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+        => Ok(await _db.Services.Where(s => !s.IsDeleted).ToListAsync());
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetById(int id)
+    {
+        var item = await _db.Services.FindAsync(id);
+        return item == null || item.IsDeleted ? NotFound() : Ok(item);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] ServiceDto dto)
+    {
+        var item = new Service { Title = dto.Title, Description = dto.Description, ImageUrl = dto.ImageUrl, Icon = dto.Icon };
+        _db.Services.Add(item);
+        await _db.SaveChangesAsync();
+        return CreatedAtAction(nameof(GetById), new { id = item.Id }, item);
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Update(int id, [FromBody] ServiceDto dto)
+    {
+        var item = await _db.Services.FindAsync(id);
+        if (item == null) return NotFound();
+        item.Title = dto.Title;
+        item.Description = dto.Description;
+        item.ImageUrl = dto.ImageUrl;
+        item.Icon = dto.Icon;
+        await _db.SaveChangesAsync();
+        return Ok(item);
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var item = await _db.Services.FindAsync(id);
+        if (item == null) return NotFound();
+        item.IsDeleted = true;
+        await _db.SaveChangesAsync();
+        return NoContent();
+    }
+}
