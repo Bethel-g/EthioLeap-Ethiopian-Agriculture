@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Ethioleap.Api.Data;
@@ -23,6 +24,7 @@ public class PartnersController : ControllerBase
         return item == null || item.IsDeleted ? NotFound() : Ok(item);
     }
 
+    [Authorize]
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] PartnerDto dto)
     {
@@ -32,6 +34,7 @@ public class PartnersController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = item.Id }, item);
     }
 
+    [Authorize]
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, [FromBody] PartnerDto dto)
     {
@@ -44,6 +47,7 @@ public class PartnersController : ControllerBase
         return Ok(item);
     }
 
+    [Authorize]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {

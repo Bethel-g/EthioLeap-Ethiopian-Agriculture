@@ -32,7 +32,17 @@ namespace Ethioleap.Api.Migrations
                     b.Property<string>("FullName")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Role")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
@@ -54,7 +64,10 @@ namespace Ethioleap.Api.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Email = "admin@ethioleap.com",
                             FullName = "System Administrator",
+                            IsApproved = true,
                             PasswordHash = "JAvlGPq9JyTdtvBO6x2llnRI1+gxwIyPqCKAn3THIKk=",
+                            Phone = "+251911349835",
+                            Role = "Admin",
                             Username = "admin"
                         });
                 });
@@ -187,12 +200,33 @@ namespace Ethioleap.Api.Migrations
                         {
                             Id = 1,
                             Author = "Ethio-Leap Team",
-                            Content = "We are excited to launch Ethio-Leap Agrotech, a company dedicated to bringing cutting-edge agricultural technology to Ethiopia. Our goal is to help smallholder farmers increase their productivity through sustainable, technology-driven solutions.",
+                            Content = "We are excited to launch Ethio-Leap Agrotech.",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsPublished = true,
                             Summary = "Introducing our mission to revolutionize agriculture in Ethiopia.",
                             Title = "Welcome to Ethio-Leap Agrotech"
                         });
+                });
+
+            modelBuilder.Entity("Ethioleap.Api.Models.NewsletterSubscriber", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("SubscribedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("NewsletterSubscribers");
                 });
 
             modelBuilder.Entity("Ethioleap.Api.Models.Order", b =>
@@ -233,6 +267,9 @@ namespace Ethioleap.Api.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("UserId")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
 
                     b.ToTable("Orders");
@@ -270,7 +307,6 @@ namespace Ethioleap.Api.Migrations
                             Id = 1,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsDeleted = false,
-                            LogoUrl = "/images/partner-endeavor.png",
                             Name = "Endeavor",
                             WebsiteUrl = "https://endev.org"
                         },
@@ -279,9 +315,154 @@ namespace Ethioleap.Api.Migrations
                             Id = 2,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsDeleted = false,
-                            LogoUrl = "/images/partner-snv.png",
                             Name = "SNV",
                             WebsiteUrl = "https://snv.org"
+                        });
+                });
+
+            modelBuilder.Entity("Ethioleap.Api.Models.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Category")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Stock")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Category = "Vegetables",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Locally grown hydroponic lettuce, fresh and pesticide-free. Perfect for salads and healthy meals.",
+                            ImageUrl = "/images/lettuce.jpg",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Name = "Fresh Lettuce Pack",
+                            Price = 150m,
+                            Stock = 100
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Category = "Vegetables",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Nutrient-rich hydroponic spinach, harvested fresh daily. High in iron and vitamins.",
+                            ImageUrl = "/images/spinach.jpg",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Name = "Spinach Bundle",
+                            Price = 120m,
+                            Stock = 80
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Category = "Herbs",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Fresh aromatic basil, perfect for Ethiopian cuisine and Italian dishes.",
+                            ImageUrl = "/images/basil.jpg",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Name = "Basil Herb Pack",
+                            Price = 80m,
+                            Stock = 60
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Category = "Fruits",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Sweet hydroponic strawberries, grown without pesticides. Perfect for desserts and smoothies.",
+                            ImageUrl = "/images/strawberry.jpg",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Name = "Strawberry Box (1kg)",
+                            Price = 350m,
+                            Stock = 40
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Category = "Vegetables",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Vine-ripened hydroponic tomatoes, full of flavor. Ideal for cooking and salads.",
+                            ImageUrl = "/images/tomato.jpg",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Name = "Tomato Pack (2kg)",
+                            Price = 200m,
+                            Stock = 90
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Category = "Specialty",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Assorted microgreens including radish, sunflower, and pea shoots. Rich in nutrients.",
+                            ImageUrl = "/images/microgreens.jpg",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Name = "Microgreens Sampler",
+                            Price = 250m,
+                            Stock = 30
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Category = "Kits",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Complete beginner kit to start your own hydroponic garden at home. Includes seeds, nutrients, and instructions.",
+                            ImageUrl = "/images/starter-kit.jpg",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Name = "Hydroponic Starter Kit",
+                            Price = 2500m,
+                            Stock = 20
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Category = "Services",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Professional consultation for setting up your own greenhouse. Includes site visit and custom plan.",
+                            ImageUrl = "/images/consultation.jpg",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Name = "Greenhouse Setup Consultation",
+                            Price = 5000m,
+                            Stock = 999
                         });
                 });
 
@@ -320,8 +501,7 @@ namespace Ethioleap.Api.Migrations
                         {
                             Id = 1,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "A large-scale hydroponic farming project established in collaboration with the Mayor's office, demonstrating the viability of urban agriculture.",
-                            ImageUrl = "/images/mayor-office.jpg",
+                            Description = "A large-scale hydroponic farming project.",
                             IsDeleted = false,
                             Location = "Addis Ababa",
                             Title = "Mayor Office Project"
@@ -330,8 +510,7 @@ namespace Ethioleap.Api.Migrations
                         {
                             Id = 2,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "An advanced controlled environment agriculture facility in Bishoftu, producing fresh vegetables year-round using solar-powered hydroponic systems.",
-                            ImageUrl = "/images/bishoftu.jpg",
+                            Description = "An advanced controlled environment agriculture facility.",
                             IsDeleted = false,
                             Location = "Bishoftu",
                             Title = "Bishoftu Farm"
@@ -373,9 +552,8 @@ namespace Ethioleap.Api.Migrations
                         {
                             Id = 1,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Our solar-powered controlled environment offers a revolutionary approach to farming, combining cutting-edge technology with renewable energy to create an optimal growing environment for plants. Say goodbye to traditional farming constraints and hello to a greener, more efficient way of growing crops.",
-                            Icon = "sun",
-                            ImageUrl = "/images/greenhouse.jpg",
+                            Description = "Our solar-powered controlled environment offers a revolutionary approach to farming.",
+                            Icon = "greenhouse",
                             IsDeleted = false,
                             Title = "Controlled Environment - Solar Powered Greenhouse"
                         },
@@ -383,9 +561,8 @@ namespace Ethioleap.Api.Migrations
                         {
                             Id = 2,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Hydroponic farming is a cutting-edge agricultural technique that revolutionizes how we grow crops. Instead of traditional soil-based methods, hydroponics nurtures plants in a nutrient-rich water solution.",
-                            Icon = "droplets",
-                            ImageUrl = "/images/hydroponic.jpg",
+                            Description = "Hydroponic farming is a cutting-edge agricultural technique.",
+                            Icon = "hydroponic",
                             IsDeleted = false,
                             Title = "Hydroponic Products"
                         },
@@ -393,9 +570,8 @@ namespace Ethioleap.Api.Migrations
                         {
                             Id = 3,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Our state-of-the-art facilities leverage advanced automation, hydroponic cultivation, and optimized growing mediums to produce high-quality seedlings with superior vigor, uniformity, and disease resistance.",
-                            Icon = "sprout",
-                            ImageUrl = "/images/nursery.jpg",
+                            Description = "Our state-of-the-art facilities produce high-quality seedlings.",
+                            Icon = "nursery",
                             IsDeleted = false,
                             Title = "Nursery Systems"
                         },
@@ -403,9 +579,8 @@ namespace Ethioleap.Api.Migrations
                         {
                             Id = 4,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "We specialize in harnessing the power of data analytics, sensor technologies, and digital tools to empower Ethiopian farmers with actionable insights and decision support solutions.",
-                            Icon = "bar-chart-3",
-                            ImageUrl = "/images/precision.jpg",
+                            Description = "Data analytics and sensor technologies for actionable insights.",
+                            Icon = "precision",
                             IsDeleted = false,
                             Title = "Precision Agriculture"
                         },
@@ -413,9 +588,8 @@ namespace Ethioleap.Api.Migrations
                         {
                             Id = 5,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Our flagship solution, 'ሁሌ Fresh', is a value chain system that follows seed-to-fork concept. We manage the whole ecosystem of the supply chain; by collaborating with different strategic partners, we manage the flow of produces and information using a digitized system.",
-                            Icon = "store",
-                            ImageUrl = "/images/hulefresh.jpg",
+                            Description = "A value chain system that follows seed-to-fork concept.",
+                            Icon = "franchise",
                             IsDeleted = false,
                             Title = "ሁሌ Fresh - Franchise Model"
                         });
@@ -461,7 +635,7 @@ namespace Ethioleap.Api.Migrations
                             ContentType = "text",
                             Key = "hero_title",
                             Section = "hero",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2808),
+                            UpdatedAt = new DateTime(2026, 8, 3, 12, 57, 53, 762, DateTimeKind.Utc).AddTicks(6616),
                             Value = "Welcome to the future of agriculture!"
                         },
                         new
@@ -470,305 +644,44 @@ namespace Ethioleap.Api.Migrations
                             ContentType = "text",
                             Key = "hero_subtitle",
                             Section = "hero",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2812),
+                            UpdatedAt = new DateTime(2026, 8, 3, 12, 57, 53, 762, DateTimeKind.Utc).AddTicks(6620),
                             Value = "Grow More With Less"
                         },
                         new
                         {
                             Id = 3,
                             ContentType = "text",
-                            Key = "hero_description",
-                            Section = "hero",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2813),
-                            Value = "Pioneering sustainable agriculture in Ethiopia through cutting-edge technology and innovation."
+                            Key = "about_title",
+                            Section = "about",
+                            UpdatedAt = new DateTime(2026, 8, 3, 12, 57, 53, 762, DateTimeKind.Utc).AddTicks(6622),
+                            Value = "Ethio-Leap Agrotech"
                         },
                         new
                         {
                             Id = 4,
                             ContentType = "text",
-                            Key = "hero_cta_primary",
-                            Section = "hero",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2814),
-                            Value = "Get Started"
+                            Key = "about_description",
+                            Section = "about",
+                            UpdatedAt = new DateTime(2026, 8, 3, 12, 57, 53, 762, DateTimeKind.Utc).AddTicks(6623),
+                            Value = "Ethio-Leap is an agrotech company focusing on providing agricultural products and services that increase productivity."
                         },
                         new
                         {
                             Id = 5,
                             ContentType = "text",
-                            Key = "hero_cta_secondary",
-                            Section = "hero",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2815),
-                            Value = "Learn More"
+                            Key = "mission_text",
+                            Section = "mission",
+                            UpdatedAt = new DateTime(2026, 8, 3, 12, 57, 53, 762, DateTimeKind.Utc).AddTicks(6624),
+                            Value = "To revolutionize Ethiopia's agricultural landscape by leveraging cutting-edge technology and sustainable practices."
                         },
                         new
                         {
                             Id = 6,
                             ContentType = "text",
-                            Key = "hero_badge_1",
-                            Section = "hero",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2817),
-                            Value = "No Soil Needed"
-                        },
-                        new
-                        {
-                            Id = 7,
-                            ContentType = "text",
-                            Key = "hero_badge_2",
-                            Section = "hero",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2818),
-                            Value = "Water Based"
-                        },
-                        new
-                        {
-                            Id = 8,
-                            ContentType = "text",
-                            Key = "hero_badge_3",
-                            Section = "hero",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2819),
-                            Value = "3-4X Faster"
-                        },
-                        new
-                        {
-                            Id = 9,
-                            ContentType = "text",
-                            Key = "hero_badge_4",
-                            Section = "hero",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2820),
-                            Value = "30% MORE YIELD"
-                        },
-                        new
-                        {
-                            Id = 10,
-                            ContentType = "text",
-                            Key = "about_label",
-                            Section = "about",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2823),
-                            Value = "Who we are"
-                        },
-                        new
-                        {
-                            Id = 11,
-                            ContentType = "text",
-                            Key = "about_title",
-                            Section = "about",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2825),
-                            Value = "Ethio-Leap Agrotech"
-                        },
-                        new
-                        {
-                            Id = 12,
-                            ContentType = "text",
-                            Key = "about_description",
-                            Section = "about",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2826),
-                            Value = "Ethio-Leap is an agrotech company, focusing on providing agricultural products and services that increase productivity. We are committed to providing innovative solutions that meet the needs of today's consumers and farmers."
-                        },
-                        new
-                        {
-                            Id = 13,
-                            ContentType = "text",
-                            Key = "mission_title",
-                            Section = "mission",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2827),
-                            Value = "Our Mission"
-                        },
-                        new
-                        {
-                            Id = 14,
-                            ContentType = "text",
-                            Key = "mission_description",
-                            Section = "mission",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2828),
-                            Value = "Our mission is to revolutionize Ethiopia's agricultural landscape by leveraging cutting-edge technology and sustainable practices."
-                        },
-                        new
-                        {
-                            Id = 15,
-                            ContentType = "text",
-                            Key = "vision_title",
+                            Key = "vision_text",
                             Section = "vision",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2829),
-                            Value = "Our Vision"
-                        },
-                        new
-                        {
-                            Id = 16,
-                            ContentType = "text",
-                            Key = "vision_description",
-                            Section = "vision",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2830),
+                            UpdatedAt = new DateTime(2026, 8, 3, 12, 57, 53, 762, DateTimeKind.Utc).AddTicks(6625),
                             Value = "By the year 2030, our goal is to revolutionize the agricultural methods of 100,000 Ethiopian smallholder farmers."
-                        },
-                        new
-                        {
-                            Id = 17,
-                            ContentType = "text",
-                            Key = "services_label",
-                            Section = "services",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2831),
-                            Value = "Our products and services"
-                        },
-                        new
-                        {
-                            Id = 18,
-                            ContentType = "text",
-                            Key = "services_title",
-                            Section = "services",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2833),
-                            Value = "Empowering Agriculture Through Innovation"
-                        },
-                        new
-                        {
-                            Id = 19,
-                            ContentType = "text",
-                            Key = "services_description",
-                            Section = "services",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2834),
-                            Value = "Our products and services are designed to be user-friendly, cost-effective, and environmentally sustainable, helping to promote healthy living and support the growth and development of local communities."
-                        },
-                        new
-                        {
-                            Id = 20,
-                            ContentType = "text",
-                            Key = "stats_countries",
-                            Section = "stats",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2835),
-                            Value = "10+"
-                        },
-                        new
-                        {
-                            Id = 21,
-                            ContentType = "text",
-                            Key = "stats_hectares",
-                            Section = "stats",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2836),
-                            Value = "50M+"
-                        },
-                        new
-                        {
-                            Id = 22,
-                            ContentType = "text",
-                            Key = "stats_farms",
-                            Section = "stats",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2837),
-                            Value = "100K+"
-                        },
-                        new
-                        {
-                            Id = 23,
-                            ContentType = "text",
-                            Key = "stats_experience",
-                            Section = "stats",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2839),
-                            Value = "10+"
-                        },
-                        new
-                        {
-                            Id = 24,
-                            ContentType = "text",
-                            Key = "stats_label",
-                            Section = "stats",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2840),
-                            Value = "International hydroponic cultivation projects"
-                        },
-                        new
-                        {
-                            Id = 25,
-                            ContentType = "text",
-                            Key = "why_label",
-                            Section = "why",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2841),
-                            Value = "Why Choose us"
-                        },
-                        new
-                        {
-                            Id = 26,
-                            ContentType = "text",
-                            Key = "why_title",
-                            Section = "why",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2842),
-                            Value = "Excellent for the environment, and also good for your health."
-                        },
-                        new
-                        {
-                            Id = 27,
-                            ContentType = "text",
-                            Key = "newsletter_title",
-                            Section = "newsletter",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2843),
-                            Value = "Grow More With Less"
-                        },
-                        new
-                        {
-                            Id = 28,
-                            ContentType = "text",
-                            Key = "newsletter_description",
-                            Section = "newsletter",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2844),
-                            Value = "Subscribe to our newsletter for updates, insights, and promotions."
-                        },
-                        new
-                        {
-                            Id = 29,
-                            ContentType = "text",
-                            Key = "footer_tagline",
-                            Section = "footer",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2845),
-                            Value = "Pioneering sustainable agriculture in Ethiopia through cutting-edge technology and innovation."
-                        },
-                        new
-                        {
-                            Id = 30,
-                            ContentType = "text",
-                            Key = "cta_title",
-                            Section = "cta",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2847),
-                            Value = "Join us in creating a carbon-free, sustainable future!"
-                        },
-                        new
-                        {
-                            Id = 31,
-                            ContentType = "text",
-                            Key = "cta_description",
-                            Section = "cta",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2848),
-                            Value = "Partner with us to build a sustainable agricultural ecosystem that benefits farmers, communities, and the environment."
-                        },
-                        new
-                        {
-                            Id = 32,
-                            ContentType = "text",
-                            Key = "visit_title",
-                            Section = "visit",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2849),
-                            Value = "Book a Farm Visit"
-                        },
-                        new
-                        {
-                            Id = 33,
-                            ContentType = "text",
-                            Key = "visit_description",
-                            Section = "visit",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2850),
-                            Value = "Experience our hydroponic farms firsthand. Schedule a visit to see our technology in action."
-                        },
-                        new
-                        {
-                            Id = 34,
-                            ContentType = "text",
-                            Key = "contact_title",
-                            Section = "contact",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2851),
-                            Value = "Get in Touch"
-                        },
-                        new
-                        {
-                            Id = 35,
-                            ContentType = "text",
-                            Key = "contact_description",
-                            Section = "contact",
-                            UpdatedAt = new DateTime(2026, 7, 28, 6, 23, 21, 932, DateTimeKind.Utc).AddTicks(2908),
-                            Value = "Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible."
                         });
                 });
 
@@ -807,30 +720,27 @@ namespace Ethioleap.Api.Migrations
                         {
                             Id = 1,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ImageUrl = "/images/testimonial-1.jpg",
                             IsDeleted = false,
                             Name = "Frankie Mills",
-                            Quote = "Ethio-Leap has completely transformed how I approach farming. The hydroponic system increased my yield significantly while using less water.",
+                            Quote = "Ethio-Leap has completely transformed how I approach farming.",
                             Role = "Farmer"
                         },
                         new
                         {
                             Id = 2,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ImageUrl = "/images/testimonial-2.jpg",
                             IsDeleted = false,
                             Name = "Lydia Morris",
-                            Quote = "The precision agriculture tools provided by Ethio-Leap have been invaluable. Data-driven decisions have improved our crop quality.",
+                            Quote = "The precision agriculture tools provided by Ethio-Leap have been invaluable.",
                             Role = "Agricultural Specialist"
                         },
                         new
                         {
                             Id = 3,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ImageUrl = "/images/testimonial-3.jpg",
                             IsDeleted = false,
                             Name = "Scarlett Jackson",
-                            Quote = "The greenhouse installation exceeded our expectations. The technology is world-class and the support team is always available.",
+                            Quote = "The greenhouse installation exceeded our expectations.",
                             Role = "Farm Manager"
                         });
                 });
@@ -868,6 +778,9 @@ namespace Ethioleap.Api.Migrations
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("VisitDate")
                         .HasColumnType("TEXT");

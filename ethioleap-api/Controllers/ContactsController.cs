@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Ethioleap.Api.Data;
@@ -5,6 +6,7 @@ using Ethioleap.Api.Models;
 
 namespace Ethioleap.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class ContactsController : ControllerBase

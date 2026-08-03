@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Ethioleap.Api.Data;
@@ -28,6 +29,7 @@ public class NewsController : ControllerBase
         return item == null ? NotFound() : Ok(item);
     }
 
+    [Authorize]
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] NewsArticleDto dto)
     {
@@ -45,6 +47,7 @@ public class NewsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = item.Id }, item);
     }
 
+    [Authorize]
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, [FromBody] NewsArticleDto dto)
     {
@@ -61,6 +64,7 @@ public class NewsController : ControllerBase
         return Ok(item);
     }
 
+    [Authorize]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {

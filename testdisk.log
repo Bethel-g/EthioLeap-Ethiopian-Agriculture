@@ -1,0 +1,66 @@
+
+
+Sat Aug  1 22:47:50 2026
+Command line: TestDisk
+
+TestDisk 7.1, Data Recovery Utility, July 2019
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+OS: Linux, kernel 6.8.0-124-generic (#124~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue May 26 21:05:19 UTC ) x86_64
+Compiler: GCC 11.2
+ext2fs lib: 1.46.5, ntfs lib: libntfs-3g, reiserfs lib: none, ewf lib: none, curses lib: ncurses 6.3
+/dev/sda: LBA, HPA, LBA48, DCO support
+/dev/sda: size       1953525168 sectors
+/dev/sda: user_max   1953525168 sectors
+/dev/sda: native_max 1953525168 sectors
+/dev/sda: dco        1953525168 sectors
+Warning: can't get size for Disk /dev/mapper/control - 0 B - 0 sectors, sector size=512
+Warning: can't get size for Disk /dev/loop16 - 0 B - 0 sectors (RO), sector size=512
+Warning: can't get size for Disk /dev/loop29 - 0 B - 0 sectors, sector size=512
+Hard disk list
+Disk /dev/sda - 1000 GB / 931 GiB - CHS 121601 255 63, sector size=512 - ST1000LM035-1RK172, S/N:WKPQ2WLX, FW:1002
+Disk /dev/loop0 - 4096 B - 8 sectors (RO), sector size=512
+Disk /dev/loop1 - 1632 MB / 1556 MiB - 3187536 sectors (RO), sector size=512
+Disk /dev/loop10 - 96 MB / 91 MiB - 187776 sectors (RO), sector size=512
+Disk /dev/loop11 - 137 MB / 131 MiB - 268376 sectors (RO), sector size=512
+Disk /dev/loop12 - 421 MB / 401 MiB - 823256 sectors (RO), sector size=512
+Disk /dev/loop13 - 100 MB / 96 MiB - 197128 sectors (RO), sector size=512
+Disk /dev/loop14 - 13 MB / 12 MiB - 26472 sectors (RO), sector size=512
+Disk /dev/loop15 - 12 MB / 12 MiB - 24984 sectors (RO), sector size=512
+Disk /dev/loop17 - 52 MB / 50 MiB - 102600 sectors (RO), sector size=512
+Disk /dev/loop18 - 847 KB / 828 KiB - 1656 sectors (RO), sector size=512
+Disk /dev/loop19 - 265 MB / 252 MiB - 517608 sectors (RO), sector size=512
+Disk /dev/loop2 - 63 MB / 60 MiB - 123072 sectors (RO), sector size=512
+Disk /dev/loop20 - 1632 MB / 1556 MiB - 3187536 sectors (RO), sector size=512
+Disk /dev/loop21 - 847 KB / 828 KiB - 1656 sectors (RO), sector size=512
+Disk /dev/loop22 - 70 MB / 66 MiB - 136816 sectors (RO), sector size=512
+Disk /dev/loop23 - 414 MB / 394 MiB - 808920 sectors (RO), sector size=512
+Disk /dev/loop24 - 635 MB / 606 MiB - 1241248 sectors (RO), sector size=512
+Disk /dev/loop25 - 103 MB / 98 MiB - 202016 sectors (RO), sector size=512
+Disk /dev/loop26 - 103 MB / 98 MiB - 202288 sectors (RO), sector size=512
+Disk /dev/loop27 - 20 MB / 19 MiB - 39200 sectors (RO), sector size=512
+Disk /dev/loop28 - 52 MB / 50 MiB - 102608 sectors (RO), sector size=512
+Disk /dev/loop3 - 66 MB / 63 MiB - 130624 sectors (RO), sector size=512
+Disk /dev/loop4 - 77 MB / 74 MiB - 152112 sectors (RO), sector size=512
+Disk /dev/loop5 - 77 MB / 73 MiB - 151512 sectors (RO), sector size=512
+Disk /dev/loop6 - 264 MB / 252 MiB - 516992 sectors (RO), sector size=512
+Disk /dev/loop7 - 216 MB / 206 MiB - 423592 sectors (RO), sector size=512
+Disk /dev/loop8 - 557 MB / 531 MiB - 1088256 sectors (RO), sector size=512
+Disk /dev/loop9 - 557 MB / 531 MiB - 1088496 sectors (RO), sector size=512
+
+Partition table type (auto): EFI GPT
+Disk /dev/sda - 1000 GB / 931 GiB - ST1000LM035-1RK172
+Partition table type: EFI GPT
+
+Interface Advanced
+hdr_size=92
+hdr_lba_self=1
+hdr_lba_alt=1953525167 (expected 1953525167)
+hdr_lba_start=34
+hdr_lba_end=1953525134
+hdr_lba_table=2
+hdr_entries=128
+hdr_entsz=128
+ 1 P EFI System                  2048    1050623    1048576 [EFI System Partition]
+ 2 P Linux filesys. data      1050624 1953523711 1952473088
+SIGINT detected! TestDisk has been killed.

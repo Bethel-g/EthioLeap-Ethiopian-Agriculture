@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Ethioleap.Api.Data;
@@ -5,6 +6,7 @@ using Ethioleap.Api.Models;
 
 namespace Ethioleap.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class OrdersController : ControllerBase
@@ -44,6 +46,26 @@ public class OrdersController : ControllerBase
         _db.Orders.Add(item);
         await _db.SaveChangesAsync();
         return CreatedAtAction(nameof(GetById), new { id = item.Id }, item);
+    }
+
+    [AllowAnonymous]
+    [HttpPost("public")]
+    public async Task<IActionResult> CreatePublic([FromBody] OrderDto dto)
+    {
+        var item = new Order
+        {
+            CustomerName = dto.CustomerName,
+            Email = dto.Email,
+            Phone = dto.Phone,
+            Address = dto.Address,
+            ProductName = dto.ProductName,
+            Quantity = dto.Quantity,
+            Message = dto.Message,
+            Status = "Pending"
+        };
+        _db.Orders.Add(item);
+        await _db.SaveChangesAsync();
+        return Ok(new { success = true, message = "Order placed successfully! We will contact you soon.", orderId = item.Id });
     }
 
     [HttpPut("{id}/status")]

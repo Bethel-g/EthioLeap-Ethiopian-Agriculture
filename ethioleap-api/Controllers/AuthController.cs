@@ -1,5 +1,9 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using Ethioleap.Api.Data;
@@ -12,7 +16,13 @@ namespace Ethioleap.Api.Controllers;
 public class AuthController : ControllerBase
 {
     private readonly AppDbContext _db;
-    public AuthController(AppDbContext db) => _db = db;
+    private readonly IConfiguration _config;
+
+    public AuthController(AppDbContext db, IConfiguration config)
+    {
+        _db = db;
+        _config = config;
+    }
 
     private static string HashPassword(string password)
     {
@@ -21,21 +31,49 @@ public class AuthController : ControllerBase
         return Convert.ToBase64String(bytes);
     }
 
+    private string GenerateJwtToken(AdminUser user)
+    {
+        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(
+            _config["Jwt:Key"] ?? "EthioLeap-Super-Secret-JWT-Key-2024-Change-In-Production!"));
+        var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+        var claims = new[]
+        {
+            new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new Claim(ClaimTypes.Name, user.Username),
+            new Claim(ClaimTypes.GivenName, user.FullName ?? user.Username),
+            new Claim(ClaimTypes.Role, user.Role),
+        };
+
+        var token = new JwtSecurityToken(
+            claims: claims,
+            expires: DateTime.UtcNow.AddDays(7),
+            signingCredentials: creds);
+
+        return new JwtSecurityTokenHandler().WriteToken(token);
+    }
+
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginDto dto)
     {
         var hash = HashPassword(dto.Password);
-        var user = await _db.AdminUsers.FirstOrDefaultAsync(u => u.Username == dto.Username && u.PasswordHash == hash);
+        var user = await _db.AdminUsers.FirstOrDefaultAsync(
+            u => u.Username == dto.Username && u.PasswordHash == hash);
+
         if (user == null)
             return Ok(new AuthResponseDto { Success = false, Message = "Invalid username or password" });
 
-        var token = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
+        if (!user.IsApproved)
+            return Ok(new AuthResponseDto { Success = false, Message = "Your account is pending approval. Please wait for admin approval." });
+
+        var token = GenerateJwtToken(user);
         return Ok(new AuthResponseDto
         {
             Success = true,
             Token = token,
             Username = user.Username,
             FullName = user.FullName,
+            Role = user.Role,
             Message = "Login successful"
         });
     }
@@ -62,28 +100,39 @@ public class AuthController : ControllerBase
             PasswordHash = HashPassword(dto.Password),
             FullName = dto.FullName,
             Email = dto.Email,
+            Phone = dto.Phone,
+            Role = "User",
+            IsApproved = false,
             CreatedAt = DateTime.UtcNow
         };
 
         _db.AdminUsers.Add(user);
         await _db.SaveChangesAsync();
 
-        var token = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
         return Ok(new AuthResponseDto
         {
             Success = true,
-            Token = token,
-            Username = user.Username,
-            FullName = user.FullName,
-            Message = "Registration successful"
+            Message = "Registration successful. Your account is pending admin approval."
         });
     }
 
+    [Authorize]
     [HttpGet("profile")]
-    public async Task<IActionResult> Profile([FromQuery] string username)
+    public async Task<IActionResult> Profile()
     {
+        var username = User.Identity?.Name;
         var user = await _db.AdminUsers.FirstOrDefaultAsync(u => u.Username == username);
         if (user == null) return NotFound();
-        return Ok(new { user.Username, user.FullName, user.Email, user.CreatedAt });
+        return Ok(new
+        {
+            user.Id,
+            user.Username,
+            user.FullName,
+            user.Email,
+            user.Phone,
+            user.Role,
+            user.IsApproved,
+            user.CreatedAt
+        });
     }
 }

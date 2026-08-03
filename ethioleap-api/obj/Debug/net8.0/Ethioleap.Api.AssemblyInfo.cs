@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ethioleap.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c90e04f64637f7c8c55cf59dc763b19466134704")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ethioleap.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ethioleap.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

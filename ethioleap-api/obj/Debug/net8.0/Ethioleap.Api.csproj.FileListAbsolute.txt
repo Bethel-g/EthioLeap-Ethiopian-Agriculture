@@ -132,3 +132,12 @@
 /home/bethel/Downloads/Projects/Ethioleap/ethioleap-api/bin/Debug/net8.0/tr/Microsoft.CodeAnalysis.Workspaces.resources.dll
 /home/bethel/Downloads/Projects/Ethioleap/ethioleap-api/bin/Debug/net8.0/zh-Hans/Microsoft.CodeAnalysis.Workspaces.resources.dll
 /home/bethel/Downloads/Projects/Ethioleap/ethioleap-api/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/bethel/Downloads/Projects/Ethioleap/ethioleap-api/obj/Debug/net8.0/Ethioleap.Api.sourcelink.json
+/home/bethel/Downloads/Projects/Ethioleap/ethioleap-api/bin/Debug/net8.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
+/home/bethel/Downloads/Projects/Ethioleap/ethioleap-api/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+/home/bethel/Downloads/Projects/Ethioleap/ethioleap-api/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/home/bethel/Downloads/Projects/Ethioleap/ethioleap-api/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+/home/bethel/Downloads/Projects/Ethioleap/ethioleap-api/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.dll
+/home/bethel/Downloads/Projects/Ethioleap/ethioleap-api/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/home/bethel/Downloads/Projects/Ethioleap/ethioleap-api/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+/home/bethel/Downloads/Projects/Ethioleap/ethioleap-api/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
